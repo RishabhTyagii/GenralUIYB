@@ -1,13 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
+export { homeMetadata as metadata } from "../src/seo/seo-all-pages";
+import { HomeJsonLd } from "../src/seo/seo-all-pages";
+// JSX mein <main> ke andar pehli line:
+<HomeJsonLd />
 
-export const metadata = {
-  title: "Online Sell Karo India Mein | YourBaazar Seller Platform",
-  description:
-    "YourBaazar ke saath apna business online le jao — zero investment, pan-India reach, weekly payments. India ka sabse seller-friendly marketplace.",
-  keywords:
-    "sell online india, ecommerce seller platform india, become seller india, online marketplace india, yourbaazar seller",
-};
 
 export default function Home() {
   return (

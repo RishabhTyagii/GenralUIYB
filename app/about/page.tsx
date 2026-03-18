@@ -1,11 +1,8 @@
 import Link from "next/link";
 
-export const metadata = {
-  title: "About YourBaazar | India Ka Seller-First Marketplace",
-  description:
-    "YourBaazar ki kahani — ek chhoti si soch se shuru hua safar jo aaj India ke hazaaron sellers ki zindagi badal raha hai. Jaano humara mission, vision aur team.",
-  keywords: "about yourbaazar, yourbaazar story, indian ecommerce platform, seller marketplace india",
-};
+export { aboutMetadata as metadata } from "../../src/seo/seo-all-pages";
+import { AboutJsonLd } from "../../src/seo/seo-all-pages";
+<AboutJsonLd />
 
 export default function About() {
   return (

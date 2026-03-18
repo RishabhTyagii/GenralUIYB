@@ -1,12 +1,9 @@
 import Link from "next/link";
 
-export const metadata = {
-  title: "Seller Payments & Settlement | YourBaazar",
-  description:
-    "YourBaazar ka transparent payment system — weekly settlements, direct bank transfer, secure wallet. Apni kamai ka poora hisaab yahan hai.",
-  keywords:
-    "yourbaazar payments, seller settlement, weekly payout india, ecommerce seller payment",
-};
+// app/payments/page.tsx
+export { paymentsMetadata as metadata } from "../../src/seo/seo-all-pages";
+import { PaymentsJsonLd } from "../../src/seo/seo-all-pages";
+<PaymentsJsonLd />
 
 export default function Payments() {
   return (

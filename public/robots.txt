@@ -1,0 +1,26 @@
+# robots.txt — YourBaazar Seller Platform
+# https://yourbaazar.com
+
+User-agent: *
+Allow: /
+
+# Block admin / login / private pages from indexing
+Disallow: /seller/seller/login/
+Disallow: /seller/seller/register/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
+
+# Allow all public pages
+Allow: /seller/
+Allow: /seller/about/
+Allow: /seller/payments/
+Allow: /seller/delivery/
+Allow: /seller/returns/
+Allow: /seller/contact/
+
+# Sitemap
+Sitemap: https://yourbaazar.com/sitemap.xml
+
+# Crawl-delay (optional — be nice to bots)
+Crawl-delay: 1

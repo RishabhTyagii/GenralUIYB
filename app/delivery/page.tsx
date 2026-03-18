@@ -1,12 +1,9 @@
 import Link from "next/link";
 
-export const metadata = {
-  title: "Pan India Delivery & Shipping | YourBaazar Seller",
-  description:
-    "YourBaazar ka hybrid shipping model — pan India delivery, trusted courier partners, aur seller-friendly rates. Apne customers tak saman time pe pahunchaao.",
-  keywords:
-    "yourbaazar delivery, pan india shipping, seller shipping india, ecommerce delivery india",
-};
+// app/delivery/page.tsx
+export { deliveryMetadata as metadata } from "../../src/seo/seo-all-pages";
+import { DeliveryJsonLd } from "../../src/seo/seo-all-pages";
+<DeliveryJsonLd />
 
 export default function Delivery() {
   return (

@@ -1,11 +1,10 @@
 import Link from "next/link";
 
-export const metadata = {
-  title: "Orders & Returns Policy | YourBaazar Seller",
-  description:
-    "YourBaazar ka transparent orders aur returns system — orders kaise manage karo, returns kaise handle karo, aur disputes kaise resolve hote hain. Sab kuch ek jagah.",
-  keywords: "yourbaazar returns, seller returns policy, order management india, ecommerce returns india",
-};
+// app/returns/page.tsx
+export { returnsMetadata as metadata } from "../../src/seo/seo-all-pages";
+import { ReturnsJsonLd } from "../../src/seo/seo-all-pages";
+<ReturnsJsonLd />
+
 
 export default function Returns() {
   return (

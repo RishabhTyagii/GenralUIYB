@@ -1,7 +1,10 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-
+// app/contact/page.tsx
+export { contactMetadata as metadata } from"../../src/seo/seo-all-pages";
+import { ContactJsonLd } from"../../src/seo/seo-all-pages";
+<ContactJsonLd />
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", business: "", city: "", category: "", monthly: "" });
   const [submitted, setSubmitted] = useState(false);
