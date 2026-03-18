@@ -1,12 +1,90 @@
 import Link from "next/link";
 
-export { aboutMetadata as metadata } from "../../src/seo/seo-all-pages";
-import { AboutJsonLd } from "../../src/seo/seo-all-pages";
-<AboutJsonLd />
+export const metadata = {
+  title: "About YourBaazar | India Ka Seller-First Online Marketplace",
+  description:
+    "YourBaazar ki kahani — Modinagar UP se shuru hua ek sapna jo aaj India ke 5,000+ sellers ki zindagi badal raha hai. Jaano humara mission, vision, aur seller-first platform.",
+  keywords: [
+    "about yourbaazar", "yourbaazar company story", "yourbaazar kya hai",
+    "indian ecommerce startup 2023", "seller marketplace india",
+    "modinagar ecommerce company up", "small seller platform india",
+    "yourbaazar mission vision", "best ecommerce platform small sellers india",
+    "local seller online india", "seller friendly marketplace india",
+    "yourbaazar founders modinagar",
+  ],
+  alternates: { canonical: "https://yourbaazar.com/seller/about/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://yourbaazar.com/seller/about/",
+    siteName: "YourBaazar",
+    title: "About YourBaazar | India Ka Seller-First Marketplace",
+    description: "5,000+ sellers, 28+ states, ₹0 fees. YourBaazar ki poori kahani yahan hai.",
+    images: [{ url: "https://yourbaazar.com/og-about.jpg", width: 1200, height: 630, alt: "About YourBaazar" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About YourBaazar | India Ka Seller-First Marketplace",
+    description: "5,000+ sellers, 28+ states, ₹0 fees.",
+    images: ["https://yourbaazar.com/og-about.jpg"],
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+};
+
+function AboutJsonLd() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://yourbaazar.com/seller/about/#webpage",
+        url: "https://yourbaazar.com/seller/about/",
+        name: "About YourBaazar | India Ka Seller-First Marketplace",
+        description: "YourBaazar ki kahani, mission, vision aur 5000+ sellers ke saath journey.",
+        inLanguage: "en-IN",
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://yourbaazar.com/seller/" },
+            { "@type": "ListItem", position: 2, name: "About", item: "https://yourbaazar.com/seller/about/" },
+          ],
+        },
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://yourbaazar.com/#localbusiness",
+        name: "YourBaazar",
+        description: "India ke local sellers ke liye free ecommerce marketplace — zero investment, pan-India reach, weekly bank payments.",
+        url: "https://yourbaazar.com",
+        telephone: "+91-9758464721",
+        email: "sellersupport@yourbaazarseller.com",
+        foundingDate: "2023",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Modinagar",
+          addressRegion: "Uttar Pradesh",
+          postalCode: "201204",
+          addressCountry: "IN",
+        },
+        geo: { "@type": "GeoCoordinates", latitude: "28.8318", longitude: "77.5811" },
+        openingHoursSpecification: [{
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+          opens: "10:00", closes: "18:00",
+        }],
+        priceRange: "Free",
+        areaServed: { "@type": "Country", name: "India" },
+        knowsAbout: ["Ecommerce","Online Marketplace","Seller Platform","Pan India Delivery","Weekly Payment Settlement"],
+      },
+    ],
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
+}
 
 export default function About() {
   return (
     <main style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", background: "#fff", color: "#0D0D0D", overflowX: "hidden" }}>
+      <AboutJsonLd />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         :root { --o:#FF6B00; --o2:#FF8C00; --dark:#0D0D0D; --warm:#FFFBF7; }

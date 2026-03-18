@@ -1,14 +1,83 @@
 import Link from "next/link";
 import Image from "next/image";
-export { homeMetadata as metadata } from "../src/seo/seo-all-pages";
-import { HomeJsonLd } from "../src/seo/seo-all-pages";
-// JSX mein <main> ke andar pehli line:
-<HomeJsonLd />
 
+export const metadata = {
+  title: "Online Sell Karo India Mein Free | YourBaazar Seller Platform",
+  description:
+    "YourBaazar pe free mein seller bano. Zero investment, pan-India delivery to 28+ states, 24-hour product approval, weekly direct bank settlement. India ka sabse seller-friendly marketplace.",
+  keywords: [
+    "sell online india free", "free seller registration india",
+    "online marketplace india sellers", "zero investment online selling",
+    "pan india delivery seller platform", "weekly payment ecommerce india",
+    "best platform to sell online india 2025", "sell from home india no investment",
+    "small business online marketplace india", "yourbaazar seller registration",
+    "how to sell online in india", "online dukaan india free",
+    "ghar se online business india", "ecommerce seller platform up india",
+    "apna business online le jao india",
+  ],
+  alternates: { canonical: "https://yourbaazar.com/seller/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://yourbaazar.com/seller/",
+    siteName: "YourBaazar",
+    title: "Online Sell Karo India Mein Free | YourBaazar",
+    description: "Zero investment, pan-India reach, 24-hr approval, weekly bank payment. Aaj free mein seller bano!",
+    images: [{ url: "https://yourbaazar.com/og-home.jpg", width: 1200, height: 630, alt: "YourBaazar - Sell Online India Free" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Online Sell Karo India Mein Free | YourBaazar",
+    description: "Zero investment, pan-India reach, weekly bank payment. Free mein seller bano!",
+    images: ["https://yourbaazar.com/og-home.jpg"],
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+};
+
+function HomeJsonLd() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://yourbaazar.com/seller/#webpage",
+        url: "https://yourbaazar.com/seller/",
+        name: "Online Sell Karo India Mein Free | YourBaazar Seller Platform",
+        description: "YourBaazar pe free mein seller bano. Zero investment, pan-India delivery, weekly bank settlement.",
+        inLanguage: "en-IN",
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://yourbaazar.com/seller/" }],
+        },
+      },
+      {
+        "@type": "Service",
+        name: "YourBaazar Seller Platform",
+        provider: { "@type": "Organization", name: "YourBaazar", url: "https://yourbaazar.com" },
+        serviceType: "Online Marketplace for Sellers",
+        description: "India ke sellers ke liye free online selling platform — product listing, pan-India delivery, weekly payments.",
+        areaServed: { "@type": "Country", name: "India" },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "INR", description: "Free seller registration" },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          { "@type": "Question", name: "YourBaazar pe seller banne ke liye koi fee lagti hai?", acceptedAnswer: { "@type": "Answer", text: "Bilkul nahi. YourBaazar pe seller registration 100% free hai. Koi joining fee, subscription ya hidden charges nahi hain." } },
+          { "@type": "Question", name: "Product approval mein kitna time lagta hai?", acceptedAnswer: { "@type": "Answer", text: "YourBaazar 24 ghante mein product review karta hai. Max 48 hours mein product live aur selling shuru." } },
+          { "@type": "Question", name: "YourBaazar sellers ko payment kab milti hai?", acceptedAnswer: { "@type": "Answer", text: "Weekly settlement — Friday cutoff, Monday ko seedha bank account mein NEFT/IMPS transfer." } },
+          { "@type": "Question", name: "YourBaazar kitne states mein deliver karta hai?", acceptedAnswer: { "@type": "Answer", text: "28+ states aur 19,000+ pin codes mein pan-India delivery available hai." } },
+          { "@type": "Question", name: "Register ke liye kaun se documents chahiye?", acceptedAnswer: { "@type": "Answer", text: "GST number, bank account details, Aadhar/PAN — 100% digital process." } },
+        ],
+      },
+    ],
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
+}
 
 export default function Home() {
   return (
     <main style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", background: "#fff", color: "#0D0D0D", overflowX: "hidden" }}>
+      <HomeJsonLd />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
@@ -1608,7 +1677,7 @@ export default function Home() {
               },
               {
                 q: "Mujhe kaun kaun se documents chahiye register karne ke liye?",
-                a: "Aapko GST number, bank account details, aur valid identity/address proof (Aadhar, PAN) ki zaroorat hogi. Agar GST nahi hai toh pehle GST registration complete karo — yeh mandatory hai.",
+                a: "Aapko GST number, bank account details, aur valid identity/address proof (Aadhar, PAN) ki zaroorat hogi. Agar GST nahi hai toh bhi koi tension nhi GST ek limit k baad hi cahaiye .",
               },
               {
                 q: "Product approval mein kitna time lagta hai?",

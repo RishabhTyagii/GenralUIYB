@@ -1,13 +1,84 @@
 import Link from "next/link";
 
-// app/payments/page.tsx
-export { paymentsMetadata as metadata } from "../../src/seo/seo-all-pages";
-import { PaymentsJsonLd } from "../../src/seo/seo-all-pages";
-<PaymentsJsonLd />
+export const metadata = {
+  title: "Seller Payment & Weekly Settlement | YourBaazar",
+  description:
+    "YourBaazar ka transparent payment system — Friday cutoff, Monday direct bank transfer. Weekly settlements, secure wallet, zero hidden fees. Seller ki kamai time pe milti hai.",
+  keywords: [
+    "yourbaazar seller payment", "ecommerce seller weekly settlement india",
+    "seller payment system india", "weekly seller payout india",
+    "seller bank transfer monday india", "no hidden fees seller platform india",
+    "transparent payment ecommerce india", "yourbaazar wallet settlement",
+    "online marketplace payment india", "seller payment gateway india",
+    "yourbaazar friday cutoff payment", "ecommerce weekly payout india",
+  ],
+  alternates: { canonical: "https://yourbaazar.com/seller/payments/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://yourbaazar.com/seller/payments/",
+    siteName: "YourBaazar",
+    title: "Seller Payments & Weekly Settlement | YourBaazar",
+    description: "Friday cutoff → Monday bank transfer. Zero hidden fees, full transparency. Apni kamai time pe pao!",
+    images: [{ url: "https://yourbaazar.com/og-payments.jpg", width: 1200, height: 630, alt: "YourBaazar Seller Payment System" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Seller Payments & Weekly Settlement | YourBaazar",
+    description: "Friday cutoff → Monday bank transfer. Zero hidden fees.",
+    images: ["https://yourbaazar.com/og-payments.jpg"],
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+};
+
+function PaymentsJsonLd() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://yourbaazar.com/seller/payments/#webpage",
+        url: "https://yourbaazar.com/seller/payments/",
+        name: "Seller Payment & Weekly Settlement | YourBaazar",
+        description: "Weekly settlement — Friday cutoff, Monday bank transfer, zero hidden fees.",
+        inLanguage: "en-IN",
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://yourbaazar.com/seller/" },
+            { "@type": "ListItem", position: 2, name: "Payments", item: "https://yourbaazar.com/seller/payments/" },
+          ],
+        },
+      },
+      {
+        "@type": "HowTo",
+        name: "YourBaazar pe Seller Payment Kaise Milti Hai",
+        description: "Step-by-step weekly payment settlement process.",
+        step: [
+          { "@type": "HowToStep", position: 1, name: "Orders Deliver Karo", text: "Monday se Friday tak orders receive karo aur customers tak deliver karo." },
+          { "@type": "HowToStep", position: 2, name: "Friday Cutoff", text: "Friday raat tak successfully delivered orders settlement mein count hote hain." },
+          { "@type": "HowToStep", position: 3, name: "Settlement Processing", text: "Saturday-Sunday ko YourBaazar finance team saare orders calculate karti hai." },
+          { "@type": "HowToStep", position: 4, name: "Monday Bank Transfer", text: "Monday ko seedha bank account mein NEFT/IMPS se payment transfer hoti hai." },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          { "@type": "Question", name: "YourBaazar sellers ko payment kab milti hai?", acceptedAnswer: { "@type": "Answer", text: "Weekly settlement hai. Friday raat tak ke delivered orders ka payment Monday ko seedha seller ke bank account mein NEFT/IMPS se transfer hota hai." } },
+          { "@type": "Question", name: "YourBaazar pe koi hidden payment charges hain kya?", acceptedAnswer: { "@type": "Answer", text: "Koi hidden charges nahi hain. Sirf standard payment gateway charges (~2%) aur applicable shipping difference deduct hoti hai — sab kuch wallet history mein clearly dikhta hai." } },
+          { "@type": "Question", name: "YourBaazar pe payment methods kaunse accept hote hain?", acceptedAnswer: { "@type": "Answer", text: "UPI (GPay, PhonePe, Paytm), Credit/Debit Cards (Visa, Mastercard, RuPay), Net Banking aur Cash on Delivery support karta hai." } },
+          { "@type": "Question", name: "Agar bank details galat ho toh kya hoga?", acceptedAnswer: { "@type": "Answer", text: "Galat bank details ki wajah se payment fail hoti hai. Reprocessing charges lag sakte hain. Dashboard mein anytime update kar sakte ho." } },
+        ],
+      },
+    ],
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
+}
 
 export default function Payments() {
   return (
     <main style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", background: "#fff", color: "#0D0D0D", overflowX: "hidden" }}>
+      <PaymentsJsonLd />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 

@@ -1,15 +1,83 @@
 import Link from "next/link";
 
-// app/returns/page.tsx
-export { returnsMetadata as metadata } from "../../src/seo/seo-all-pages";
-import { ReturnsJsonLd } from "../../src/seo/seo-all-pages";
-<ReturnsJsonLd />
+export const metadata = {
+  title: "Orders & Returns Policy for Sellers | YourBaazar",
+  description:
+    "YourBaazar ka seller returns policy — valid return reasons, step-by-step return process, auto reverse logistics, refund adjustment in wallet. Orders manage karo aur returns handle karo stress-free.",
+  keywords: [
+    "yourbaazar returns policy", "seller return policy india",
+    "ecommerce return process seller india", "reverse logistics seller india",
+    "order management seller platform india", "yourbaazar order returns",
+    "valid returns ecommerce india", "seller refund policy india",
+    "online marketplace return rules india", "yourbaazar dispute resolution",
+    "seller order cancellation policy india", "yourbaazar return window",
+  ],
+  alternates: { canonical: "https://yourbaazar.com/seller/returns/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://yourbaazar.com/seller/returns/",
+    siteName: "YourBaazar",
+    title: "Orders & Returns Policy | YourBaazar Seller",
+    description: "Valid returns, auto reverse logistics, fair dispute resolution. Seller ke liye transparent aur simple.",
+    images: [{ url: "https://yourbaazar.com/og-returns.jpg", width: 1200, height: 630, alt: "YourBaazar Returns Policy" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Orders & Returns Policy | YourBaazar Seller",
+    description: "Valid returns, auto reverse logistics, fair dispute resolution.",
+    images: ["https://yourbaazar.com/og-returns.jpg"],
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+};
 
+function ReturnsJsonLd() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://yourbaazar.com/seller/returns/#webpage",
+        url: "https://yourbaazar.com/seller/returns/",
+        name: "Orders & Returns Policy | YourBaazar Seller",
+        description: "Valid return reasons, return process, reverse logistics, refund adjustment.",
+        inLanguage: "en-IN",
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://yourbaazar.com/seller/" },
+            { "@type": "ListItem", position: 2, name: "Orders & Returns", item: "https://yourbaazar.com/seller/returns/" },
+          ],
+        },
+      },
+      {
+        "@type": "MerchantReturnPolicy",
+        "@id": "https://yourbaazar.com/seller/returns/#policy",
+        applicableCountry: "IN",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 7,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn",
+        refundType: "https://schema.org/FullRefund",
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          { "@type": "Question", name: "YourBaazar pe kaun si returns valid hain?", acceptedAnswer: { "@type": "Answer", text: "Damaged product, wrong product, defective item, ya description mismatch — yeh sab valid return reasons hain. Buyer's remorse ya used products accepted nahi hote." } },
+          { "@type": "Question", name: "Return process mein kitna time lagta hai?", acceptedAnswer: { "@type": "Answer", text: "Return approve ke baad reverse pickup 2-4 business days, product seller tak 3-7 din mein. Refund adjustment next settlement mein." } },
+          { "@type": "Question", name: "Seller valid return refuse kar sakta hai kya?", acceptedAnswer: { "@type": "Answer", text: "Nahi. Valid returns refuse karna allowed nahi — penalty aur seller rating impact hoti hai. YourBaazar reverse logistics handle karta hai." } },
+          { "@type": "Question", name: "Return ka refund customer ko kaise milta hai?", acceptedAnswer: { "@type": "Answer", text: "Customer ka refund YourBaazar directly process karta hai. Return amount seller ke wallet se automatically adjust hoti hai next settlement mein." } },
+        ],
+      },
+    ],
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
+}
 
 export default function Returns() {
   return (
     <main style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", background: "#fff", color: "#0D0D0D", overflowX: "hidden" }}>
-      <style>{`
+      <ReturnsJsonLd />      <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         :root{--o:#FF6B00;--o2:#FF8C00;--dark:#0D0D0D;--warm:#FFFBF7;}
 

@@ -1,10 +1,62 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-// app/contact/page.tsx
-export { contactMetadata as metadata } from"../../src/seo/seo-all-pages";
-import { ContactJsonLd } from"../../src/seo/seo-all-pages";
-<ContactJsonLd />
+
+// NOTE: metadata is in app/contact/metadata.ts (cannot export from client component)
+
+function ContactJsonLd() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "https://yourbaazar.com/seller/contact/#webpage",
+        url: "https://yourbaazar.com/seller/contact/",
+        name: "Seller Bano Free Mein | Contact YourBaazar",
+        description: "YourBaazar se contact karo ya free mein seller register karo.",
+        inLanguage: "en-IN",
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://yourbaazar.com/seller/" },
+            { "@type": "ListItem", position: 2, name: "Contact", item: "https://yourbaazar.com/seller/contact/" },
+          ],
+        },
+      },
+      {
+        "@type": "LocalBusiness",
+        name: "YourBaazar Seller Support",
+        url: "https://yourbaazar.com",
+        telephone: "+91-9758464721",
+        email: "sellersupport@yourbaazarseller.com",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Modinagar",
+          addressRegion: "Uttar Pradesh",
+          postalCode: "201204",
+          addressCountry: "IN",
+        },
+        geo: { "@type": "GeoCoordinates", latitude: "28.8318", longitude: "77.5811" },
+        openingHoursSpecification: [{
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+          opens: "10:00", closes: "18:00",
+        }],
+        priceRange: "Free",
+        areaServed: { "@type": "Country", name: "India" },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          { "@type": "Question", name: "YourBaazar pe seller kaise bante hain?", acceptedAnswer: { "@type": "Answer", text: "yourbaazar.com/seller pe jaao, free register karo, GST aur bank details submit karo. 24 ghante mein product approve hota hai." } },
+          { "@type": "Question", name: "YourBaazar ka contact number kya hai?", acceptedAnswer: { "@type": "Answer", text: "YourBaazar seller support number: +91-9758464721. Monday to Saturday, 10 AM se 6 PM tak." } },
+        ],
+      },
+    ],
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
+}
+
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", business: "", city: "", category: "", monthly: "" });
   const [submitted, setSubmitted] = useState(false);
@@ -25,6 +77,7 @@ export default function Contact() {
 
   return (
     <main style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", background: "#fff", color: "#0D0D0D", overflowX: "hidden" }}>
+      <ContactJsonLd />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         :root{--o:#FF6B00;--o2:#FF8C00;--dark:#0D0D0D;--warm:#FFFBF7;}

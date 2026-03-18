@@ -1,13 +1,80 @@
 import Link from "next/link";
 
-// app/delivery/page.tsx
-export { deliveryMetadata as metadata } from "../../src/seo/seo-all-pages";
-import { DeliveryJsonLd } from "../../src/seo/seo-all-pages";
-<DeliveryJsonLd />
+export const metadata = {
+  title: "Pan India Delivery & Shipping Policy | YourBaazar Seller",
+  description:
+    "YourBaazar ka hybrid shipping model — 28+ states, 19,000+ pin codes, 2-5 day delivery. Transparent shipping rates, packaging guidelines, real-time order tracking. Seller ke liye complete guide.",
+  keywords: [
+    "yourbaazar delivery policy", "pan india shipping seller platform",
+    "ecommerce delivery india 28 states", "yourbaazar shipping charges",
+    "seller shipping policy india", "hybrid shipping model ecommerce india",
+    "online seller delivery india", "free shipping threshold 1500 india",
+    "seller packaging guidelines india", "yourbaazar real-time tracking",
+    "courier partner seller india", "yourbaazar pincode delivery",
+    "seller dispatch guidelines india",
+  ],
+  alternates: { canonical: "https://yourbaazar.com/seller/delivery/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://yourbaazar.com/seller/delivery/",
+    siteName: "YourBaazar",
+    title: "Pan India Delivery & Shipping | YourBaazar Seller",
+    description: "28+ states, 19,000+ pincodes. Hybrid model, transparent rates, real-time tracking.",
+    images: [{ url: "https://yourbaazar.com/og-delivery.jpg", width: 1200, height: 630, alt: "YourBaazar Pan India Delivery" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pan India Delivery & Shipping | YourBaazar Seller",
+    description: "28+ states, 19,000+ pincodes. Hybrid model, transparent rates.",
+    images: ["https://yourbaazar.com/og-delivery.jpg"],
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+};
+
+function DeliveryJsonLd() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://yourbaazar.com/seller/delivery/#webpage",
+        url: "https://yourbaazar.com/seller/delivery/",
+        name: "Pan India Delivery & Shipping Policy | YourBaazar Seller",
+        description: "Hybrid shipping model, 28+ states, 19000+ pincodes, real-time tracking, transparent rates.",
+        inLanguage: "en-IN",
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://yourbaazar.com/seller/" },
+            { "@type": "ListItem", position: 2, name: "Delivery", item: "https://yourbaazar.com/seller/delivery/" },
+          ],
+        },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          { "@type": "Question", name: "YourBaazar shipping model kaise kaam karta hai?", acceptedAnswer: { "@type": "Answer", text: "Hybrid model — seller ek base shipping price set karta hai jo customer pay karta hai. Agar actual shipping zyada hai toh difference seller pay karta hai. ₹1,500+ ke orders pe customer ke liye shipping free hoti hai." } },
+          { "@type": "Question", name: "YourBaazar kitne states mein deliver karta hai?", acceptedAnswer: { "@type": "Answer", text: "YourBaazar India ke 28+ states aur 19,000+ pin codes mein deliver karta hai — local same-day se lekar extended zones tak 3-5 din mein." } },
+          { "@type": "Question", name: "Seller ko order dispatch karne mein kitna time hai?", acceptedAnswer: { "@type": "Answer", text: "Order aane ke 24-48 ghante mein dispatch karna best practice hai. Late dispatch se seller performance score impact hota hai." } },
+          { "@type": "Question", name: "YourBaazar branded packaging compulsory hai kya?", acceptedAnswer: { "@type": "Answer", text: "Haan, har parcel pe YourBaazar branded tape ya packaging compulsory hai. Isse brand trust badhta hai aur returns kam hote hain." } },
+        ],
+      },
+      {
+        "@type": "ShippingDeliveryTime",
+        businessDays: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5 },
+        handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" },
+        transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 5, unitCode: "DAY" },
+      },
+    ],
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
+}
 
 export default function Delivery() {
   return (
     <main style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", background: "#fff", color: "#0D0D0D", overflowX: "hidden" }}>
+      <DeliveryJsonLd />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
